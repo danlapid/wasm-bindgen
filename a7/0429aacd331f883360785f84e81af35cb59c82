@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_dccdbcee9eb73b::t_3f05c8f2c231cd 12-13
+crates/cli-support/src/js/mod.rs
+  s_dccdbcee9eb73b::t_e88948092f2400 4344-4350,4355-4358,4360-4364,4369-4374,7860-7890
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "a70429aacd331f883360785f84e81af35cb59c82",
+  "prompts": {},
+  "sessions": {
+    "s_dccdbcee9eb73b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a07663-3837-7741-892f-3e0fae2953db",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Dan Lapid <dlapid@cloudflare.com>"
+    }
+  }
+}
