@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_dccdbcee9eb73b::t_8d61d627b528ca 12-13
+crates/cli-support/src/descriptors.rs
+  s_dccdbcee9eb73b::t_e69bff46b3f4d6 23,44
+crates/cli-support/src/interpreter/mod.rs
+  s_dccdbcee9eb73b::t_4c0b15090fc336 85-130,189-190,252-264,270-277,279-337,405-409,501-507
+crates/cli-support/src/wit/mod.rs
+  s_dccdbcee9eb73b::t_ecfd4f21a245c2 35,151,459,465,3055
+crates/cli-support/src/wit/outgoing.rs
+  s_dccdbcee9eb73b::t_9ec7485b7c4190 324-325,328-333
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "c10fc68df88e193ce8e59e181be03d210f781576",
+  "prompts": {},
+  "sessions": {
+    "s_dccdbcee9eb73b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a07663-3837-7741-892f-3e0fae2953db",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Dan Lapid <dlapid@cloudflare.com>"
+    }
+  }
+}
