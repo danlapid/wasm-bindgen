@@ -9,6 +9,8 @@
 
 ### Fixed
 
+* Escape closure finalizer callbacks in Emscripten postset strings, including quoted export names and multiline callbacks.
+
 ### Removed
 
 ## [0.2.128](https://github.com/wasm-bindgen/wasm-bindgen/compare/0.2.127...0.2.128)

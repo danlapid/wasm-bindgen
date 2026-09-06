@@ -4341,37 +4341,37 @@ if (require('worker_threads').isMainThread) {{
         let dtor = self.export_name_of(func_id);
         let dtor = self.wasm_export_ref(&dtor);
         let destroy_state = format!("{dtor}(state.a, state.b)");
-        self.intrinsic("closure_finalization".into(), "CLOSURE_DTORS".into(), {
-            let prevent_stale = if self.generate_reinit {
-                format!(
-                    "state => {{
+        self.intrinsic(
+            "closure_finalization".into(),
+            "CLOSURE_DTORS".into(),
+            {
+                let prevent_stale = if self.generate_reinit {
+                    format!(
+                        "state => {{
                         if (state.instance === __wbg_instance_id) {{
                             {destroy_state};
                         }}
                     }}"
-                )
-            } else {
-                format!("state => {destroy_state}")
-            };
+                    )
+                } else {
+                    format!("state => {destroy_state}")
+                };
 
-            if matches!(self.config.mode, OutputMode::Emscripten) {
-                format!(
-                    "addToLibrary({{
-                        $CLOSURE_DTORS: {{}},
-                        $CLOSURE_DTORS__postset: \"CLOSURE_DTORS = (typeof FinalizationRegistry === 'undefined') ? {{ register: () => {{}}, unregister: () => {{}} }} : new FinalizationRegistry({prevent_stale});\"
-                    }});\n"
-                )
-            }             else {
-                format!(
-                    "
+                if matches!(self.config.mode, OutputMode::Emscripten) {
+                    emscripten_closure_finalizer(&prevent_stale)
+                } else {
+                    format!(
+                        "
                     const CLOSURE_DTORS = (typeof FinalizationRegistry === 'undefined')
                         ? {{ register: () => {{}}, unregister: () => {{}} }}
                         : new FinalizationRegistry({prevent_stale});
                     "
-                )
-            }
-            .into()
-        }, &[]);
+                    )
+                }
+                .into()
+            },
+            &[],
+        );
 
         destroy_state
     }
@@ -7856,4 +7856,35 @@ fn write_es_import(dest: &mut String, module: &str, items: &[(String, Option<Str
     dest.push_str(" } from '");
     dest.push_str(module);
     dest.push_str("';\n");
+}
+
+fn emscripten_closure_finalizer(callback: &str) -> String {
+    let postset = format!("CLOSURE_DTORS = (typeof FinalizationRegistry === 'undefined') ? {{ register: () => {{}}, unregister: () => {{}} }} : new FinalizationRegistry({callback});");
+    let postset = serde_json::to_string(&postset).unwrap();
+    format!(
+        "addToLibrary({{
+            $CLOSURE_DTORS: {{}},
+            $CLOSURE_DTORS__postset: {postset}
+        }});\n"
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn emscripten_finalizer_preserves_quoted_and_multiline_callbacks() {
+        for callback in [
+            r#"state => wasmExports["closure destructor"](state.a, state.b)"#,
+            r#"state => wasmExports["closure\\destructor"](state.a, state.b)"#,
+            "state => {\n    if (state.instance === __wbg_instance_id) {\n        destroy(state);\n    }\n}",
+        ] {
+            let library = super::emscripten_closure_finalizer(callback);
+            let literal = library.split("$CLOSURE_DTORS__postset: ").nth(1).unwrap();
+            let literal = literal.lines().next().unwrap();
+            let postset: String = serde_json::from_str(literal).unwrap();
+            assert!(postset.ends_with(&format!("new FinalizationRegistry({callback});")));
+            assert!(postset.contains("typeof FinalizationRegistry === 'undefined'"));
+            assert!(postset.contains("{ register: () => {}, unregister: () => {} }"));
+        }
+    }
 }
