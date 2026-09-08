@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_dccdbcee9eb73b::t_2bca4eea701328 12-14
+crates/cli-support/src/js/mod.rs
+  s_dccdbcee9eb73b::t_d9fafcfe104d52 104,346-350,352,1840,1845,4365-4366,4370,7069-7070,7079-7083
+crates/cli-support/src/lib.rs
+  s_dccdbcee9eb73b::t_214d39e6624057 431-449
+crates/cli-support/src/wit/mod.rs
+  s_dccdbcee9eb73b::t_227d4e6e9599d2 696-710,719-724,738,743-763,3083-3084,3107-3111,3116-3151
+crates/cli/tests/emscripten-side-module/README.md
+  s_dccdbcee9eb73b::t_398612b512af0f 1-29
+crates/cli/tests/emscripten-side-module/assertions.mjs
+  s_dccdbcee9eb73b::t_6e6a3b29f17a3b 1-36
+crates/cli/tests/emscripten-side-module/lib.rs
+  s_dccdbcee9eb73b::t_5d1cd4dfbef427 1-50
+crates/cli/tests/emscripten-side-module/main.c
+  s_dccdbcee9eb73b::t_74ab09f9ad2117 1
+crates/cli/tests/emscripten-side-module/padding.c
+  s_dccdbcee9eb73b::t_dc3e901afc97fa 1-9
+crates/cli/tests/emscripten-side-module/run.py
+  s_dccdbcee9eb73b::t_a97b8eb225c708 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "872b6542d23965a871ffbccb8589faa128e16dcb",
+  "prompts": {},
+  "sessions": {
+    "s_dccdbcee9eb73b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a07663-3837-7741-892f-3e0fae2953db",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Dan Lapid <dlapid@cloudflare.com>"
+    }
+  }
+}
