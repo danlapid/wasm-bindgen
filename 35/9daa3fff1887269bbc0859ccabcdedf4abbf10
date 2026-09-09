@@ -1,0 +1,57 @@
+crates/cli-support/src/wasm_conventions.rs
+  s_dccdbcee9eb73b::t_e8a51e6ea57117 13-14
+crates/cli-support/src/descriptors.rs
+  s_dccdbcee9eb73b::t_256e0bfb38b3ad 17,23,44
+crates/cli/tests/emscripten-side-module/assertions.mjs
+  s_dccdbcee9eb73b::t_6e6a3b29f17a3b 1-36
+crates/cli-support/src/interpreter/table_tests.rs
+  s_dccdbcee9eb73b::t_a722bf920ad959 1-227
+crates/cli-support/src/wit/mod.rs
+  s_dccdbcee9eb73b::t_9e6f7723af1228 35,151,459,465,722,3095,3140-3142,3144
+  s_dccdbcee9eb73b::t_227d4e6e9599d2 696-710,719-721,723-724,738,743-763,3083-3084,3107-3111,3116-3139,3143,3145-3155
+crates/cli-support/src/js/mod.rs
+  s_dccdbcee9eb73b::t_d9fafcfe104d52 104,346-350,352,1840,1845,4365-4366,4370,7069-7070,7079-7083
+crates/cli/tests/emscripten-side-module/run.py
+  s_dccdbcee9eb73b::t_a97b8eb225c708 1-99
+crates/cli-support/src/lib.rs
+  s_dccdbcee9eb73b::t_214d39e6624057 431-449
+crates/cli-support/src/interpreter/smoke_tests.rs
+  s_dccdbcee9eb73b::t_8c91760bd600cf 50,52-55,58,66,69-70,72,75-77,84,106-159,951-1101
+  s_dccdbcee9eb73b::t_1153f182636ed0 51,56-57,59-65,67-68,71,73-74,78-83,85-105
+crates/cli/tests/emscripten-side-module/README.md
+  s_dccdbcee9eb73b::t_398612b512af0f 1-29
+crates/cli-support/src/interpreter/mod.rs
+  s_dccdbcee9eb73b::t_9e752f0ea717a0 22,82-84,87-88,188-191,246-249,252,255-257,268-269,272,274-277,286,313-315,318,390-394,402-407,634-654,729,736,830-832
+  s_dccdbcee9eb73b::t_4c0b15090fc336 85-86,89-125,184-185,258-260,262-267,270-271,273,278-285,287-312,316-317,319-322,395-396,494-500
+crates/cli-support/src/wit/outgoing.rs
+  s_dccdbcee9eb73b::t_aa0d31c2e021af 323,325-327,333,339,357
+crates/cli/tests/emscripten-side-module/lib.rs
+  s_dccdbcee9eb73b::t_5d1cd4dfbef427 1-50
+crates/cli/tests/emscripten-side-module/padding.c
+  s_dccdbcee9eb73b::t_dc3e901afc97fa 1-9
+crates/cli/tests/emscripten-side-module/main.c
+  s_dccdbcee9eb73b::t_74ab09f9ad2117 1
+CHANGELOG.md
+  s_dccdbcee9eb73b::t_2bca4eea701328 12-14
+  s_dccdbcee9eb73b::t_8d61d627b528ca 15
+crates/cli-support/Cargo.toml
+  s_dccdbcee9eb73b::t_4535aefddb655e 24
+crates/cli/Cargo.toml
+  s_dccdbcee9eb73b::t_d351b651312eee 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "359daa3fff1887269bbc0859ccabcdedf4abbf10",
+  "prompts": {},
+  "sessions": {
+    "s_dccdbcee9eb73b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a07663-3837-7741-892f-3e0fae2953db",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Dan Lapid <dlapid@cloudflare.com>"
+    }
+  }
+}
